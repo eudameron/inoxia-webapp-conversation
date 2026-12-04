@@ -13,6 +13,7 @@ export interface AppIconProps {
 const AppIcon: FC<AppIconProps> = ({
   size = 'medium',
   rounded = false,
+  icon,
   background,
   className,
 }) => {
@@ -22,13 +23,14 @@ const AppIcon: FC<AppIconProps> = ({
         style.appIcon,
         size !== 'medium' && style[size],
         rounded && style.rounded,
+        !icon && style.logo,
         className ?? '',
       )}
       style={{
         background,
       }}
     >
-      🤖
+      {icon || <img src="/inoxia-logo.png" alt="" />}
     </span>
   )
 }

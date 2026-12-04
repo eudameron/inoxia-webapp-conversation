@@ -1,17 +1,21 @@
-FROM node:22-alpine AS deps
+FROM node:22-alpine AS builder
 WORKDIR /app
+RUN corepack enable && corepack prepare pnpm@9.15.9 --activate
+COPY package.json pnpm-lock.yaml ./
+ENV HUSKY=0
+RUN pnpm install --frozen-lockfile
 COPY . .
-RUN yarn install --frozen-lockfile
-
-FROM deps AS builder
-WORKDIR /app
-COPY . .
-RUN yarn build
+ARG NEXT_PUBLIC_APP_ID
+ENV NEXT_PUBLIC_APP_ID=$NEXT_PUBLIC_APP_ID
+RUN pnpm build
 
 FROM node:22-alpine AS runner
 WORKDIR /app
-COPY --from=builder --chown=nextjs:nodejs /app/public ./public
-COPY --from=builder --chown=nextjs:nodejs /app/.next/standalone ./
-COPY --from=builder --chown=nextjs:nodejs /app/.next/static ./.next/static
+ENV NODE_ENV=production
+ENV PORT=3000
+ENV HOSTNAME=0.0.0.0
+COPY --from=builder /app/public ./public
+COPY --from=builder /app/.next/standalone ./
+COPY --from=builder /app/.next/static ./.next/static
 EXPOSE 3000
 CMD ["node", "server.js"]

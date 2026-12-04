@@ -21,3 +21,13 @@
 .appIcon.rounded {
   @apply rounded-full;
 }
+
+.logo {
+  @apply overflow-hidden bg-transparent p-0;
+}
+
+.logo img {
+  width: 100%;
+  height: 100%;
+  object-fit: cover;
+}

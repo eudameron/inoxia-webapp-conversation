@@ -13,6 +13,9 @@ import appZh from './lang/app.zh'
 import appVi from './lang/app.vi'
 import appJa from './lang/app.ja'
 import appFr from './lang/app.fr'
+import commonPtBR from './lang/common.pt-BR'
+import appPtBR from './lang/app.pt-BR'
+import toolsPtBR from './lang/tools.pt-BR'
 import toolsEn from './lang/tools.en'
 import toolsZh from './lang/tools.zh'
 import toolsVi from './lang/tools.vi'
@@ -22,6 +25,16 @@ import toolsFr from './lang/tools.fr'
 import type { Locale } from '.'
 
 const resources = {
+  'pt-BR': {
+    translation: {
+      common: commonPtBR,
+      app: appPtBR,
+      tools: toolsPtBR,
+      dataset: {
+        knowledge: 'Base de conhecimento',
+      },
+    },
+  },
   'en': {
     translation: {
       common: commonEn,
@@ -74,8 +87,8 @@ i18n.use(initReactI18next)
   // init i18next
   // for all options read: https://www.i18next.com/overview/configuration-options
   .init({
-    lng: 'en',
-    fallbackLng: 'en',
+    lng: 'pt-BR',
+    fallbackLng: 'pt-BR',
     // debug: true,
     resources,
   })

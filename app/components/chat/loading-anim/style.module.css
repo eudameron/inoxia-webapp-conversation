@@ -34,12 +34,12 @@
 
 @keyframes dot-flashing-avatar {
   0% {
-    background-color: #155EEF;
+    background-color: #EC671C;
   }
 
   50%,
   100% {
-    background-color: rgba(21, 94, 239, 0.3);
+    background-color: rgba(236, 103, 28, 0.3);
   }
 }
 
@@ -68,8 +68,8 @@
   width: 2px;
   height: 2px;
   border-radius: 50%;
-  background-color: #155EEF;
-  color: #155EEF;
+  background-color: #EC671C;
+  color: #EC671C;
   animation-name: dot-flashing-avatar;
 }
 
