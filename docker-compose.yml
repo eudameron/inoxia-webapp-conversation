@@ -10,6 +10,13 @@ services:
     ports:
       - "127.0.0.1:3000:3000"
     restart: unless-stopped
+    labels:
+      - traefik.enable=true
+      - traefik.http.routers.inoxia.rule=Host(`inoxia.papodeinox.com.br`)
+      - traefik.http.routers.inoxia.entrypoints=websecure
+      - traefik.http.routers.inoxia.tls.certresolver=letsencrypt
+      - traefik.http.services.inoxia.loadbalancer.server.port=3000
+      - traefik.http.services.inoxia.loadbalancer.responseForwarding.flushInterval=100ms
     networks:
       - dify
 
